@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Account With Related Contact">
+        <div class="slds-var-p-around-small">
+            <lightning-input 
+            title="Account Name" 
+            name="accountName" 
+            value={accountName} 
+            onchange={handleInputChange}
+            required="true"
+            message-when-value-missing="Please enter Account name"
+            ></lightning-input>
+
+            <lightning-combobox 
+            label="Industry"
+            name="Industry"
+            value={industry}
+            options={industryOptions}
+            onchange={handleInputChange}
+            ></lightning-combobox>
+
+            <lightning-input 
+            title="Contact Last Name" 
+            name="lastName" 
+            value={lastName} 
+            onchange={handleInputChange}
+            required="true"
+            message-when-value-missing="Please enter Contact last name"
+            ></lightning-input>
+
+            <lightning-input 
+            title="Email" 
+            name="email" 
+            value={email} 
+            onchange={handleInputChange}
+            required="true"
+            message-when-value-missing="Please enter email"
+            ></lightning-input>
+        </div>
+        <div class="slds-var-p-around-small">
+            <lightning-button
+            variant="brand"
+            lable="Submit"
+            onclick={sumbitHandler}
+            disables={isDisabled}
+            ></lightning-button>
+        </div>
+    </lightning-card>
+</template>
