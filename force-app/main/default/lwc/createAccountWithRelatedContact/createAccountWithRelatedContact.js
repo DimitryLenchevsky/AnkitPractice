@@ -17,22 +17,22 @@ export default class CreateAccountWithRelatedContact extends LightningElement {
     @wire(getObjectInfo, { objectApiName: ACCOUNT_OBJECT })
     results({ error, data }) {
         if (data) {
-        this.accountRecordTypeId = data.defaultRecordTypeId;
-        this.error = undefined;
+            this.accountRecordTypeId = data.defaultRecordTypeId;
+            this.error = undefined;
         } else if (error) {
-        this.error = error;
-        this.accountRecordTypeId = undefined;
+            this.error = error;
+            this.accountRecordTypeId = undefined;
         }
     }
 
     @wire(getPicklistValues, { recordTypeId: "$accountRecordTypeId", fieldApiName: INDUSTRY_FIELD })
     picklistResults({ error, data }) {
         if (data) {
-        this.industryOptions = data.values;
-        this.error = undefined;
+            this.industryOptions = data.values;
+            this.error = undefined;
         } else if (error) {
-        this.error = error;
-        this.industryOptions = undefined;
+            this.error = error;
+            this.industryOptions = undefined;
         }
     }
 
