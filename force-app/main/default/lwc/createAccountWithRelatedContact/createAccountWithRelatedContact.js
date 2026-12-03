@@ -43,6 +43,19 @@ export default class CreateAccountWithRelatedContact extends LightningElement {
     }
 
     sumbitHandler(event) {
+        let isValid = this.validateUserInput();
+    }
 
+    validateUserInput() {
+        let isValid = true;
+        let elements = this.template.querySelectorAll('lightning-input');
+        elements.forEach(currentItem => {
+            if (!currentItem.checkValidity()) {
+                currentItem.reportValidity();
+                isValid = fale;
+            }
+        });
+
+        return isValid;
     }
 }
