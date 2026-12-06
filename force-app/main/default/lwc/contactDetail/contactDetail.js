@@ -4,6 +4,6 @@ import getContact from '@salesforce/apex/ContactControllerForEmailAndPhone.getCo
 export default class ContactDetail extends LightningElement {
     @api contactId;
 
-     @wire(getContact, { contactId: '$contactId' })
-        contact;
+    @wire(getContact, { contactId: '$contactId' })
+    contact;
 }
