@@ -5,12 +5,8 @@
                 <div class="slds-col slds-size_2-of-3">
                     <template lwc:if={contacts.data}>
                         <template lwc:if={isRecordAvailable}>
-                            <lightning-datatable
-                                key-field="Id"
-                                data={contacts.data}
-                                columns={columns}
-                                onrowselection={handleSelectedRow}
-                                max-row-selection="1">
+                            <lightning-datatable key-field="Id" data={contacts.data} columns={columns}
+                                onrowselection={handleSelectedRow} max-row-selection="1">
                             </lightning-datatable>
                         </template>
                         <template lwc:else>
