@@ -1,0 +1,16 @@
+<template>
+    <template lwc:if={contactId}>
+        <div class="slds-m-around_medium">
+            <template lwc:if={contact.data}>
+                <p>Contact First Name: {contact.data.FirstName}</p>
+                <p>Contact Last Name: {contact.data.LastName}</p>
+                <p>Contact Email: {contact.data.Email}</p>
+                <p>Contact Phone: {contact.data.Phone}</p>
+
+            </template>
+            <template lwc:if={contact.error}>
+                <p>Error fetching the contact: {contact.error.message}</p>
+            </template>
+        </div>
+    </template>
+</template>

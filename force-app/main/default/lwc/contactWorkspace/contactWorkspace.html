@@ -1,0 +1,32 @@
+<template>
+    <lightning-card label="Contact Table">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_2-of-3">
+                    <template lwc:if={contacts.data}>
+                        <template lwc:if={isRecordAvailable}>
+                            <lightning-datatable
+                                key-field="Id"
+                                data={contacts.data}
+                                columns={columns}
+                                onrowselection={handleSelectedRow}
+                                max-row-selection="1">
+                            </lightning-datatable>
+                        </template>
+                        <template lwc:else>
+                            <p>No records available</p>
+                        </template>
+                    </template>
+                    <template lwc:elseif={contacts.error}>
+                        <h3>Error fetching contacts: {contacts.error.message}</h3>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-m-around_medium">
+                        <c-contact-detail contact-id={selectedContactId}></c-contact-detail>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>
