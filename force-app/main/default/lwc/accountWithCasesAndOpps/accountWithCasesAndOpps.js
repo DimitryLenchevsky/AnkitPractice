@@ -1,40 +1,43 @@
-import { LightningElement, wire} from 'lwc';
+import { LightningElement, wire } from 'lwc';
 import getAccounts from '@salesforce/apex/AccountWithCasesAndOppsController.getAccounts';
 import getRelatedRecords from '@salesforce/apex/AccountWithCasesAndOppsController.getRelatedRecords';
 
 const ACCOUNT_COLUMNS = [
-    { label: 'Name', fieldName: 'name', type: 'url',
+    {
+        label: 'Name', fieldName: 'name', type: 'url',
         typeAttributes: {
             label: {
                 fieldName: 'name'
             },
             target: '_blank'
         }
-     },
+    },
     { label: 'Industry', fieldName: 'industry', type: 'text' },
 ];
 
 const RELATED_CASES_COLUMNS = [
-    { label: 'Name', fieldName: 'name', type: 'url',
+    {
+        label: 'Name', fieldName: 'name', type: 'url',
         typeAttributes: {
             label: {
                 fieldName: 'name'
             },
             target: '_blank'
         }
-     },
+    },
     { label: 'Industry', fieldName: 'industry', type: 'text' },
 ];
 
 const RELATED_OPPORTUNITIES_COLUMNS = [
-    { label: 'Name', fieldName: 'name', type: 'url',
+    {
+        label: 'Name', fieldName: 'name', type: 'url',
         typeAttributes: {
             label: {
                 fieldName: 'name'
             },
             target: '_blank'
         }
-     },
+    },
     { label: 'Industry', fieldName: 'industry', type: 'text' },
 ];
 
@@ -58,7 +61,7 @@ export default class AccountWithCasesAndOpps extends LightningElement {
     }
 
     async getCasesAndOpportunities(selectedAccountIds) {
-        const relatedData = await getRelatedRecords({accountIds: selectedAccountIds});
+        const relatedData = await getRelatedRecords({ accountIds: selectedAccountIds });
         console.log("JSON STRINGIFY data", JSON.stringify(relatedData));
     }
 

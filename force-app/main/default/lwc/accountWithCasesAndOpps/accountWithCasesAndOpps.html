@@ -1,10 +1,7 @@
 <template>
     <template lwc:if={getAccountsResult.data}>
-        <lightning-datatable
-                key-field="accountId"
-                data={getAccountsResult.data}
-                columns={accountColumns}
-                onrowselection={handleRowSelection}>
+        <lightning-datatable key-field="accountId" data={getAccountsResult.data} columns={accountColumns}
+            onrowselection={handleRowSelection}>
         </lightning-datatable>
     </template>
     <template lwc:if={getAccountsResult.error}>
