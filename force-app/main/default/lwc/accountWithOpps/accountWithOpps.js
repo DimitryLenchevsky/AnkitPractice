@@ -4,10 +4,11 @@ import { encodeDefaultFieldValues } from "lightning/pageReferenceUtils";
 import getAccounts from '@salesforce/apex/AccountWithOppController.getAccounts';
 
 const ACCOUNT_COLUMNS = [
-    { label: 'Account Name', fieldName: 'nameUrl', type: 'url', typeAttributes: {
-        label: { fieldName: 'accountName' },
-        target: '_blank',
-        } 
+    {
+        label: 'Account Name', fieldName: 'nameUrl', type: 'url', typeAttributes: {
+            label: { fieldName: 'accountName' },
+            target: '_blank',
+        }
     },
     { label: 'Type', fieldName: 'type', type: 'text' },
     { label: 'Country', fieldName: 'country', type: 'text' },
@@ -44,18 +45,18 @@ export default class AccountWithOpps extends NavigationMixin(LightningElement) {
 
     createContact(accountId) {
         const defaultValues = encodeDefaultFieldValues({
-            AccountId : accountId
+            AccountId: accountId
         });
 
         this[NavigationMixin.Navigate]({
-        type: "standard__objectPage",
-        attributes: {
-            objectApiName: "Contact",
-            actionName: "new",
-        },
-        state: {
-            defaultFieldValues: defaultValues,
-        },
+            type: "standard__objectPage",
+            attributes: {
+                objectApiName: "Contact",
+                actionName: "new",
+            },
+            state: {
+                defaultFieldValues: defaultValues,
+            },
         });
     }
 }
