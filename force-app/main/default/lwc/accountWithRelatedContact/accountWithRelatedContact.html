@@ -1,3 +1,17 @@
 <template>
-    
+    <div class="slds-m-around_medium">
+        <lightning-combobox
+            name="accounts"
+            label="Accounts"
+            value={selectedAccountId}
+            placeholder="Select Account"
+            options={accountOptions}
+            onchange={handleChange} ></lightning-combobox>
+
+        <template lwc:if={selectedAccountId}>
+            <template lwc:if={contacts}>
+
+            </template>
+        </template>
+    </div>
 </template>
