@@ -1,17 +1,31 @@
 <template>
     <div class="slds-m-around_medium">
+        <template lwc:if={error}>
+            <p>Error occured: {error}</p>
+        </template>
         <lightning-combobox
             name="accounts"
             label="Accounts"
             value={selectedAccountId}
             placeholder="Select Account"
             options={accountOptions}
-            onchange={handleChange} ></lightning-combobox>
-
+            onchange={handleChange} >
+        </lightning-combobox>
         <template lwc:if={selectedAccountId}>
             <template lwc:if={contacts}>
-
+                <div class="slds-m-around_medium">
+                    <lightning-datatable
+                    key-field="Id"
+                    data={contacts}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column="true">
+                    </lightning-datatable>
+                </div>
             </template>
+        </template>
+        <template lwc:if={displayModal}>
+            <c-edit-contact-record con-record-id={conRecordId} onclosemodal={closeModal}></c-edit-contact-record>
         </template>
     </div>
 </template>
