@@ -12,5 +12,5 @@ export default class EditContactRecord extends LightningElement {
         let closeModalEvent = new CustomEvent('closemodal');
         this.dispatchEvent(closeModalEvent);
     }
-    
+
 }
