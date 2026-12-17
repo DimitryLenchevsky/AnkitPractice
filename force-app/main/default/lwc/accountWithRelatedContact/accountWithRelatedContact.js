@@ -28,7 +28,7 @@ export default class AccountWithRelatedContact extends LightningElement {
     conRecordId = null;
 
     @wire(getAccounts)
-    getAccountResult({data, error}) {
+    getAccountResult({ data, error }) {
         if (data) {
             this.accountOptions = data.map(currentItem => ({
                 label: currentItem.Name,
@@ -83,7 +83,7 @@ export default class AccountWithRelatedContact extends LightningElement {
             this.error = error;
             console.error(error);
         }
-        
+
     }
 
     async closeModal(event) {
