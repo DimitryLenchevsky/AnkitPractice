@@ -2,21 +2,16 @@
     <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
         class="slds-modal slds-fade-in-open">
         <div class="slds-modal__container">
-            <lightning-button-icon icon-name="utility:close" variant="bare-inverse" size="large" onclick={closeModal}></lightning-button-icon>
+            <lightning-button-icon icon-name="utility:close" variant="bare-inverse" size="large"
+                onclick={closeModal}></lightning-button-icon>
             <div class="slds-modal__header">
                 <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">
                     Update Contact
                 </h1>
             </div>
             <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
-                <lightning-record-form
-                    object-api-name='Contact'
-                    record-id={conRecordId}
-                    layout-type="Full"
-                    onsuccess={handleSuccess}
-                    oncancel={closeModal}
-                    columns="2"
-                >
+                <lightning-record-form object-api-name='Contact' record-id={conRecordId} layout-type="Full"
+                    onsuccess={handleSuccess} oncancel={closeModal} columns="2">
                 </lightning-record-form>
             </div>
         </div>
